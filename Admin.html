@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <!-- Font Awesome 5 for icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === GLOBAL RESET & VARIABLES === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --sidebar-bg: #1e293b;
+      --sidebar-hover: #334155;
+      --sidebar-text: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --gray-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--gray-bg);
+      display: flex;
+      min-height: 100vh;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 24px 8px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 24px;
+    }
+
+    .sidebar-logo i {
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    .sidebar-logo span {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: white;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.2s;
+      margin-bottom: 6px;
+    }
+
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .nav-item:hover {
+      background: var(--sidebar-hover);
+      color: white;
+    }
+
+    .nav-item.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid #334155;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* === MAIN CONTENT === */
+    .main-content {
+      flex: 1;
+      padding: 28px 32px;
+      overflow-y: auto;
+      max-width: calc(100% - 260px);
+    }
+
+    /* top header bar */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .notification-icon {
+      position: relative;
+      background: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .notification-icon:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--danger);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 6px 16px 6px 6px;
+      border-radius: 40px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .user-info .name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .user-info .role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* === STATS CARDS === */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.2s;
+      border: 1px solid var(--border);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-left h3 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-left .number {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .stat-icon.green {
+      background: #ecfdf5;
+      color: var(--success);
+    }
+
+    .stat-icon.orange {
+      background: #fffbeb;
+      color: var(--warning);
+    }
+
+    .stat-icon.red {
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    /* === TABLE SECTION === */
+    .table-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .table-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f1f5f9;
+      border-radius: 30px;
+      padding: 8px 16px;
+      gap: 8px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .search-box:focus-within {
+      background: white;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .search-box i {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      width: 180px;
+      font-family: inherit;
+      color: var(--text-dark);
+    }
+
+    .search-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      padding: 0 4px 4px 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 800px;
+    }
+
+    th {
+      text-align: left;
+      padding: 16px 24px;
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .status-active {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .status-inactive {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .status-pending {
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .status-suspended {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-cell .avatar-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #475569;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .user-cell .info .name {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .user-cell .info .email {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 14px;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+      border-color: #cbd5e1;
+    }
+
+    .icon-btn.danger:hover {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 80px;
+        padding: 24px 10px;
+      }
+      .sidebar-logo span,
+      .nav-item span,
+      .sidebar-footer span {
+        display: none;
+      }
+      .sidebar-logo {
+        justify-content: center;
+        padding: 0 0 20px 0;
+      }
+      .nav-item {
+        justify-content: center;
+        padding: 14px 0;
+      }
+      .nav-item i {
+        font-size: 20px;
+        margin: 0;
+      }
+      .sidebar-footer {
+        align-items: center;
+      }
+      .main-content {
+        max-width: calc(100% - 80px);
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header h1 {
+        font-size: 22px;
+      }
+      .user-info {
+        display: none;
+      }
+      .user-profile {
+        padding: 4px;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .search-box input {
+        width: 120px;
+      }
+      .main-content {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-cubes"></i>
+      <span>AdminHub</span>
+    </div>
+
+    <nav style="flex:1;">
+      <a href="#" class="nav-item active">
+        <i class="fas fa-chart-pie"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-users"></i>
+        <span>Users</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-box"></i>
+        <span>Products</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-chart-line"></i>
+        <span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item">
+        <i class="fas fa-question-circle"></i>
+        <span>Help Center</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="header">
+      <h1>Dashboard Overview</h1>
+      <div class="header-right">
+        <div class="notification-icon">
+          <i class="fas fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">AK</div>
+          <div class="user-info">
+            <span class="name">Alex Kim</span>
+            <span class="role">Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STATS CARDS -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-left">
+          <h3>Total Users</h3>
+          <div class="number">2,847</div>
+        </div>
+        <div class="stat-icon">
+          <i class="fas fa-users"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-left">
+          <h3>Revenue</h3>
+          <div class="number">$48.2k</div>
+        </div>
+        <div class="stat-icon green">
+          <i class="fas fa-dollar-sign"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-left">
+          <h3>Orders</h3>
+          <div class="number">1,429</div>
+        </div>
+        <div class="stat-icon orange">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-left">
+          <h3>Pending</h3>
+          <div class="number">36</div>
+        </div>
+        <div class="stat-icon red">
+          <i class="fas fa-clock"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- USER MANAGEMENT TABLE -->
+    <section class="table-section">
+      <div class="table-header">
+        <h2><i class="fas fa-users" style="margin-right: 8px; color: var(--primary);"></i> User Management</h2>
+        <div class="table-actions">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search users...">
+          </div>
+          <button class="btn btn-outline">
+            <i class="fas fa-filter"></i> Filter
+          </button>
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add User
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar-sm" style="background:#dbeafe; color:#1e40af;">JD</div>
+                  <div class="info">
+                    <div class="name">John Doe</div>
+                    <div class="email">john@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td>Admin</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td>Jan 12, 2025</td>
+              <td>
+                <div class="action-btns">
+                  <button class="icon-btn" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="icon-btn danger" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar-sm" style="background:#fce7f3; color:#9d174d;">SK</div>
+                  <div class="info">
+                    <div class="name">Sarah Kim</div>
+                    <div class="email">sarah.k@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td>Editor</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td>Feb 3, 2025</td>
+              <td>
+                <div class="action-btns">
+                  <button class="icon-btn" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="icon-btn danger" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar-sm" style="background:#fef3c7; color:#92400e;">MR</div>
+                  <div class="info">
+                    <div class="name">Mike Ross</div>
+                    <div class="email">mike.ross@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td>Viewer</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+              <td>Mar 18, 2025</td>
+              <td>
+                <div class="action-btns">
+                  <button class="icon-btn" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="icon-btn danger" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar-sm" style="background:#e0e7ff; color:#3730a3;">EW</div>
+                  <div class="info">
+                    <div class="name">Emma Wilson</div>
+                    <div class="email">emma.w@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td>Admin</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td>Apr 2, 2025</td>
+              <td>
+                <div class="action-btns">
+                  <button class="icon-btn" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="icon-btn danger" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar-sm" style="background:#f1f5f9; color:#475569;">CT</div>
+                  <div class="info">
+                    <div class="name">Chris Taylor</div>
+                    <div class="email">chris.t@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td>Editor</td>
+              <td><span class="status-badge status-inactive">Inactive</span></td>
+              <td>May 7, 2025</td>
+              <td>
+                <div class="action-btns">
+                  <button class="icon-btn" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="icon-btn danger" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar-sm" style="background:#fecaca; color:#991b1b;">LB</div>
+                  <div class="info">
+                    <div class="name">Lisa Brown</div>
+                    <div class="email">lisa.b@example.com</div>
+                  </div>
+                </div>
+              </td>
+              <td>Viewer</td>
+              <td><span class="status-badge status-suspended">Suspended</span></td>
+              <td>Jun 21, 2025</td>
+              <td>
+                <div class="action-btns">
+                  <button class="icon-btn" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="icon-btn danger" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- simple footer hint (optional) -->
+    <div style="margin-top: 20px; font-size: 13px; color: var(--text-muted); text-align: right;">
+      <i class="fas fa-database" style="margin-right: 6px;"></i> Last updated: just now
+    </div>
+
+  </main>
+
+</body>
+</html>
