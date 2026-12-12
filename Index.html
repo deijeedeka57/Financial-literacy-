@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Financial Literacy · Store</title>
+  <!-- Poppins & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- CSS Variables ---------- */
+    :root {
+      --primary: #1e2b3a;
+      --primary-light: #2c3e50;
+      --accent: #f39c12;
+      --accent-dark: #e67e22;
+      --bg: #f8faff;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-height: 64px;
+      --header-height: 68px;
+      --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-top: var(--header-height);
+      padding-bottom: calc(var(--nav-height) + 12px);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ---------- Typography & Utilities ---------- */
+    h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
+    a { text-decoration: none; color: inherit; }
+    button, .btn {
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: var(--transition);
+    }
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: var(--card-bg);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .header-actions a, .header-actions button {
+      color: var(--primary-light);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: transparent;
+      transition: var(--transition);
+    }
+    .header-actions a:hover, .header-actions button:hover {
+      background: #f1f5f9;
+    }
+    .auth-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      margin-left: 4px;
+      transition: var(--transition);
+    }
+    .auth-indicator.logged-in {
+      background: var(--success);
+    }
+
+    /* ---------- Bottom Nav ---------- */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+      z-index: 100;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.02);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-light);
+      padding: 6px 12px;
+      border-radius: 30px;
+      transition: var(--transition);
+      position: relative;
+      min-width: 64px;
+    }
+    .nav-item i { font-size: 1.3rem; }
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-item.active i {
+      color: var(--accent);
+    }
+    .nav-badge {
+      position: absolute;
+      top: -2px;
+      right: 0px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 20px;
+      min-width: 20px;
+      text-align: center;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* ---------- Sections / Views ---------- */
+    .section {
+      display: none;
+      padding: 16px 0 32px;
+      animation: fadeUp 0.3s ease;
+    }
+    .section.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Hero Slider ---------- */
+    .slider {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      background: var(--primary);
+      height: 180px;
+    }
+    @media (min-width: 480px) { .slider { height: 240px; } }
+    @media (min-width: 768px) { .slider { height: 320px; } }
+    .slider-inner {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .slide {
+      flex: 0 0 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      background-color: var(--primary);
+      position: relative;
+    }
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+    }
+    .slide span { position: relative; z-index: 1; }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      z-index: 5;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .slider-btn:hover { background: rgba(255,255,255,0.45); }
+    .slider-btn.prev { left: 12px; }
+    .slider-btn.next { right: 12px; }
+    .slider-indicators {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+    .indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      transition: var(--transition);
+    }
+    .indicator.active { background: white; width: 20px; border-radius: 10px; }
+
+    /* ---------- Category Bubbles ---------- */
+    .categories-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 0 16px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .categories-scroll::-webkit-scrollbar { display: none; }
+    .category-bubble {
+      flex: 0 0 auto;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: white;
+      transition: var(--transition);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .category-bubble.active {
+      transform: scale(1.02);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    /* ---------- Product Grid ---------- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 960px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1280px) { .product-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #eef2f6;
+    }
+    .product-info {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .product-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-category {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .product-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .btn-icon {
+      background: #f1f5f9;
+      border-radius: 30px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    .btn-icon:hover { background: var(--accent); color: white; }
+    .btn-add {
+      flex: 1;
+      background: var(--primary);
+      color: white;
+      padding: 8px 0;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-add:hover { background: var(--accent-dark); }
+
+    /* ---------- Modals ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+      visibility: hidden;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .modal-overlay.show {
+      visibility: visible;
+      opacity: 1;
+    }
+    .modal {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.96);
+      transition: var(--transition);
+      position: relative;
+    }
+    .modal-overlay.show .modal { transform: scale(1); }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 1.4rem;
+      color: var(--text-light);
+      background: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: #f1f5f9; }
+    .modal h3 { margin-bottom: 16px; font-size: 1.25rem; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: var(--text-light);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      background: #f8fafc;
+      transition: var(--transition);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.15);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      width: 100%;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+      width: 100%;
+    }
+    .btn-outline:hover { border-color: var(--accent); background: #fef9f0; }
+
+    /* auth tabs */
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 40px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      background: transparent;
+      transition: var(--transition);
+    }
+    .auth-tab.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 2000;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* cart / wishlist items */
+    .cart-item, .wishlist-item {
+      display: flex;
+      gap: 14px;
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      align-items: center;
+    }
+    .cart-item img, .wishlist-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #eef2f6;
+    }
+    .cart-item-details { flex: 1; }
+    .cart-item-details h4 { font-size: 0.9rem; font-weight: 600; }
+    .cart-item-details .price { font-weight: 700; color: var(--primary); }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .qty-control button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .remove-btn {
+      color: var(--danger);
+      font-size: 1.1rem;
+      background: transparent;
+      padding: 6px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-light);
+    }
+    .empty-state i { font-size: 3rem; margin-bottom: 16px; opacity: 0.4; }
+
+    /* orders */
+    .order-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .order-status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .status-Pending { background: #fef3c7; color: #b45309; }
+    .status-Confirmed { background: #dbeafe; color: #1e40af; }
+    .status-Preparing { background: #e0e7ff; color: #3730a3; }
+    .status-Shipped { background: #cffafe; color: #155e75; }
+    .status-Delivered { background: #dcfce7; color: #166534; }
+    .status-Cancelled { background: #fee2e2; color: #991b1b; }
+
+    /* profile */
+    .profile-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: white;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    /* menu overlay */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--primary);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px;
+      color: white;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1);
+      visibility: hidden;
+    }
+    .menu-overlay.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+    .menu-overlay h2 {
+      font-size: 2rem;
+      margin-bottom: 32px;
+      color: var(--accent);
+    }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+    .menu-list li a, .menu-list li button {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: white;
+      transition: var(--transition);
+      width: 100%;
+      text-align: left;
+    }
+    .menu-list li a:hover, .menu-list li button:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    .menu-close {
+      align-self: flex-end;
+      color: white;
+      font-size: 1.8rem;
+      background: none;
+      margin-bottom: 16px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* admin not included in this file — only index.html */
+    /* small adjustments */
+    .search-input-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .search-input-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+    .search-input-wrapper input {
+      padding-left: 48px;
+    }
+
+    .hidden { display: none !important; }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="logo">Financial Literacy</div>
+  <div class="header-actions">
+    <a href="#search" aria-label="Search"><i class="fas fa-search"></i></a>
+    <button id="authIndicatorBtn" aria-label="Account" style="position:relative;">
+      <i class="fas fa-user-circle"></i>
+      <span class="auth-indicator" id="globalAuthDot"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ========== MAIN SECTIONS ========== -->
+<main class="container">
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="slider" id="heroSlider">
+      <div class="slider-inner" id="sliderInner"></div>
+      <button class="slider-btn prev" id="sliderPrev"><i class="fas fa-chevron-left"></i></button>
+      <button class="slider-btn next" id="sliderNext"><i class="fas fa-chevron-right"></i></button>
+      <div class="slider-indicators" id="sliderIndicators"></div>
+    </div>
+    <div class="categories-scroll" id="categoryBubbles"></div>
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+
+  <!-- SEARCH -->
+  <section id="search" class="section">
+    <h2 class="section-title"><i class="fas fa-search"></i> Search</h2>
+    <div class="search-input-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search products..." class="form-group" style="padding:12px 16px 12px 48px; border-radius:30px; border:1px solid var(--border); width:100%;">
+    </div>
+    <div id="searchResults" class="product-grid"></div>
+    <div id="searchEmpty" class="empty-state hidden">
+      <i class="fas fa-box-open"></i>
+      <p>No products found</p>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <section id="cart" class="section">
+    <h2 class="section-title"><i class="fas fa-shopping-bag"></i> My Cart</h2>
+    <div id="cartItemsList"></div>
+    <div id="cartSummary" class="hidden" style="margin-top:20px;">
+      <div style="display:flex; justify-content:space-between; font-weight:600; font-size:1.1rem; margin-bottom:16px;">
+        <span>Total</span>
+        <span id="cartTotalAmount">$0</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn"><i class="fas fa-credit-card"></i> Proceed to Checkout</button>
+    </div>
+    <div id="cartEmpty" class="empty-state">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty</p>
+    </div>
+  </section>
+
+  <!-- WISHLIST -->
+  <section id="wishlist" class="section">
+    <h2 class="section-title"><i class="fas fa-heart"></i> Wishlist</h2>
+    <div id="wishlistItemsList"></div>
+    <div id="wishlistEmpty" class="empty-state">
+      <i class="fas fa-heart"></i>
+      <p>Your wishlist is empty</p>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orders" class="section">
+    <h2 class="section-title"><i class="fas fa-truck"></i> My Orders</h2>
+    <div id="ordersList"></div>
+    <div id="ordersEmpty" class="empty-state">
+      <i class="fas fa-receipt"></i>
+      <p>No orders yet</p>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="section">
+    <h2 class="section-title"><i class="fas fa-user"></i> Profile</h2>
+    <div id="profileContent" class="profile-card"></div>
+    <div id="profileGuest" class="empty-state">
+      <i class="fas fa-user-lock"></i>
+      <p>Please login to view profile</p>
+      <button class="btn-primary" style="max-width:200px; margin:16px auto 0;" onclick="openAuthModal()">Login / Register</button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2 class="section-title"><i class="fas fa-info-circle"></i> About Us</h2>
+    <div style="background:var(--card-bg); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow);">
+      <h3 style="margin-bottom:12px;">Financial Literacy</h3>
+      <p style="color:var(--text-light); line-height:1.7; margin-bottom:16px;">
+        We are dedicated to empowering individuals with the knowledge and tools needed to make informed financial decisions.
+        Our curated collection of books, courses, and resources helps you master budgeting, investing, and wealth building.
+      </p>
+      <p style="color:var(--text-light); line-height:1.7;">
+        Founded in 2024, Financial Literacy has helped thousands of learners take control of their financial future.
+        We believe financial education should be accessible, practical, and engaging.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 class="section-title"><i class="fas fa-envelope"></i> Contact Us</h2>
+    <form id="contactForm" style="background:var(--card-bg); padding:24px; border-radius:var(--radius); box-shadow:var(--shadow);">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="contactName" required placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="contactEmail" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="contactMessage" rows="4" required placeholder="How can we help?"></textarea>
+      </div>
+      <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </form>
+  </section>
+</main>
+
+<!-- ========== BOTTOM NAVIGATION ========== -->
+<nav class="bottom-nav">
+  <a href="#home" class="nav-item active" data-route="home"><i class="fas fa-home"></i><span>Home</span></a>
+  <a href="#wishlist" class="nav-item" data-route="wishlist">
+    <i class="fas fa-heart"></i><span>Wishlist</span>
+    <span class="nav-badge" id="wishlistBadge">0</span>
+  </a>
+  <a href="#cart" class="nav-item" data-route="cart">
+    <i class="fas fa-shopping-bag"></i><span>Cart</span>
+    <span class="nav-badge" id="cartBadge">0</span>
+  </a>
+  <button class="nav-item" id="menuToggleBtn" data-route="menu">
+    <i class="fas fa-bars"></i><span>Menu</span>
+  </button>
+</nav>
+
+<!-- ========== MENU OVERLAY ========== -->
+<div class="menu-overlay" id="menuOverlay">
+  <button class="menu-close" id="menuCloseBtn"><i class="fas fa-times"></i></button>
+  <h2>Menu</h2>
+  <ul class="menu-list" id="menuList">
+    <!-- populated dynamically -->
+  </ul>
+</div>
+
+<!-- ========== AUTH MODAL ========== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login" id="loginTab">Login</button>
+      <button class="auth-tab" data-tab="register" id="registerTab">Register</button>
+    </div>
+    <!-- Login form -->
+    <form id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" required></div>
+      <div id="loginError" style="color:var(--danger); font-size:0.8rem; margin-bottom:12px;"></div>
+      <button type="submit" class="btn-primary">Login</button>
+    </form>
+    <!-- Register form -->
+    <form id="registerForm" style="display:none;">
+      <div class="form-group"><label>Username</label><input type="text" id="regUsername" required></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="regPhone" required></div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPassword" required></div>
+      <div class="form-group"><label>Confirm Password</label><input type="password" id="regConfirm" required></div>
+      <div id="regError" style="color:var(--danger); font-size:0.8rem; margin-bottom:12px;"></div>
+      <button type="submit" class="btn-primary">Register</button>
+    </form>
+  </div>
+</div>
+
+<!-- ========== PRODUCT DETAIL MODAL ========== -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<!-- ========== CHECKOUT MODAL ========== -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCheckoutModal()"><i class="fas fa-times"></i></button>
+    <h3>Checkout</h3>
+    <form id="checkoutForm
